@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>GitHub Wrapped</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080808;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --gold: #f0b429;
+    --gold2: #ffd166;
+    --white: #f5f5f0;
+    --muted: #666;
+    --border: #222;
+    --green: #4ade80;
+    --blue: #60a5fa;
+    --pink: #f472b6;
+    --orange: #fb923c;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── LANDING ── */
+  #landing {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #landing::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(240,180,41,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .landing-year {
+    font-size: clamp(80px, 20vw, 160px);
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240,180,41,0.2);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+    letter-spacing: -5px;
+  }
+
+  .landing-content {
+    position: relative;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+  }
+
+  .landing-badge {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    border: 1px solid rgba(240,180,41,0.25);
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 36px;
+    text-transform: uppercase;
+    background: rgba(240,180,41,0.04);
+  }
+
+  .landing-title {
+    font-size: clamp(44px, 10vw, 80px);
+    font-weight: 700;
+    line-height: 0.95;
+    margin-bottom: 20px;
+    letter-spacing: -2px;
+  }
+
+  .landing-title span { color: var(--gold); }
+
+  .landing-sub {
+    color: #888888;
+    font-size: 16px;
+    margin-bottom: 52px;
+    line-height: 1.7;
+    font-weight: 400;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg2);
+    transition: border-color 0.2s;
+  }
+
+  .input-row:focus-within { border-color: var(--gold); }
+
+  .input-prefix {
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    border-right: 1px solid var(--border);
+    background: var(--bg3);
+    white-space: nowrap;
+  }
+
+  input[type="text"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 16px 18px;
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+  }
+
+  input[type="text"]::placeholder { color: #444; }
+
+  .token-toggle {
+    color: var(--muted);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    padding: 2px 4px;
+    font-family: 'DM Mono', monospace;
+    transition: color 0.2s;
+    background: none;
+    border: none;
+    user-select: none;
+  }
+
+  .token-toggle:hover { color: var(--gold); }
+
+  .token-row {
+    display: none;
+  }
+  .token-row.visible { display: flex; }
+
+  .btn-wrap {
+    background: var(--gold);
+    border: none;
+    color: #000;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 16px 32px;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+  }
+
+  .btn-wrap:hover { background: var(--gold2); box-shadow: 0 6px 32px rgba(240,180,41,0.35); }
+  .btn-wrap:active { transform: scale(0.98); }
+  .btn-wrap:disabled { background: #333; color: #666; cursor: not-allowed; }
+
+  .error-msg {
+    color: #ff6b6b;
+    font-size: 13px;
+    font-family: 'DM Mono', monospace;
+    text-align: center;
+    display: none;
+    padding: 10px;
+    background: rgba(255,107,107,0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(255,107,107,0.2);
+  }
+  .error-msg.visible { display: block; }
+
+  /* ── LOADING ── */
+  #loading {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .loading-text {
+    font-family: 'DM Mono', monospace;
+    color: #aaaaaa;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .loading-bar {
+    width: 200px;
+    height: 2px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .loading-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    animation: load 1.4s ease-in-out infinite;
+  }
+
+  @keyframes load {
+    0% { width: 0%; margin-left: 0; }
+    50% { width: 60%; margin-left: 20%; }
+    100% { width: 0%; margin-left: 100%; }
+  }
+
+  /* ── WRAPPED ── */
+  #wrapped {
+    display: none;
+    padding: 40px 20px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .wrapped-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+  }
+
+  .user-name {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .user-sub {
+    color: #888888;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .btn-secondary {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn-download {
+    background: var(--gold);
+    border: none;
+    color: #000;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-download:hover { background: var(--gold2); }
+
+  /* ── PERSONALITY CARD ── */
+  .personality-card {
+    background: linear-gradient(135deg, #1a1400 0%, #111 60%, var(--bg2) 100%);
+    border: 1px solid rgba(240,180,41,0.3);
+    border-radius: 20px;
+    padding: 40px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .personality-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(240,180,41,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .personality-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .personality-type {
+    font-size: clamp(40px, 8vw, 64px);
+    font-weight: 400;
+    font-family: 'Instrument Serif', serif;
+    color: var(--gold);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+
+  .personality-desc {
+    color: #cccccc;
+    font-size: 15px;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .personality-emoji {
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.4;
+  }
+
+  /* ── STATS GRID ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 500px) { .stats-grid { grid-template-columns: 1fr; } }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.25s;
+    animation: fadeUp 0.5s ease both;
+    cursor: default;
+  }
+
+  .stat-card:hover {
+    border-color: var(--accent, var(--gold));
+    transform: translateY(-4px);
+  }
+
+  /* big glowing number bg */
+  .stat-card::before {
+    content: attr(data-value);
+    position: absolute;
+    bottom: -20px; right: -10px;
+    font-size: 110px;
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    color: var(--accent, var(--gold));
+    opacity: 0.04;
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -4px;
+    user-select: none;
+  }
+
+  /* top accent stripe */
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 28px; right: 28px;
+    height: 2px;
+    background: var(--accent, var(--gold));
+    border-radius: 0 0 4px 4px;
+    opacity: 0.7;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #888888;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent, var(--gold));
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .stat-value {
+    font-size: 80px;
+    font-weight: 400;
+    letter-spacing: -4px;
+    line-height: 0.9;
+    color: #ffffff;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+  }
+
+  .stat-sub {
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-top: 16px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.3px;
+    font-size: 13px;
+  }
+
+  /* ── LANGUAGES ── */
+  .languages-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .card-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #888888;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lang-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .lang-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .lang-name {
+    width: 100px;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: #ffffff;
+  }
+
+  .lang-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: #1e1e1e;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .lang-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    width: 0%;
+    transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lang-pct {
+    width: 44px;
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: #cccccc;
+    flex-shrink: 0;
+  }
+
+  /* ── ACTIVITY ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } }
+
+  .activity-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .day-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 80px;
+    margin-top: 20px;
+  }
+
+  .day-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .day-bar {
+    width: 100%;
+    background: var(--bg3);
+    border-radius: 4px;
+    transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    min-height: 4px;
+  }
+
+  .day-bar.active { background: var(--gold); }
+
+  .day-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: #888888;
+  }
+
+  /* ── TOP REPOS ── */
+  .repos-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .repo-list { display: flex; flex-direction: column; gap: 1px; margin-top: 20px; }
+
+  .repo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .repo-item:last-child { border-bottom: none; }
+
+  .repo-rank {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #888888;
+    width: 24px;
+    flex-shrink: 0;
+  }
+
+  .repo-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 0 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: -0.3px;
+  }
+
+  .repo-stars {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .repo-lang {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #aaaaaa;
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 4px;
+  }
+
+  .project-item {
+    background: var(--bg3);
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.2s, transform 0.2s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .project-item:hover {
+    border-color: #333;
+    transform: translateY(-2px);
+  }
+
+  .project-item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .project-item-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-item-stars {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .project-item-desc {
+    font-size: 13px;
+    color: #aaaaaa;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .project-item-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid #1e1e1e;
+  }
+
+  .project-lang-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .project-lang-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #888888;
+  }
+
+  .project-forks {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: #666;
+    margin-left: auto;
+  }
+
+  /* ── FOOTER CARD ── */
+  .footer-card {
+    background: linear-gradient(135deg, #080808, #111);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 56px 40px;
+    text-align: center;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .footer-year {
+    font-size: 80px;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240,180,41,0.3);
+    letter-spacing: -4px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .footer-tagline {
+    color: #666666;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card:nth-child(1) { animation-delay: 0.05s; }
+  .stat-card:nth-child(2) { animation-delay: 0.1s; }
+  .stat-card:nth-child(3) { animation-delay: 0.15s; }
+  .stat-card:nth-child(4) { animation-delay: 0.2s; }
+
+  /* ── SHARE CARD ── */
+  #share-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #share-modal.open { display: flex; }
+
+  .share-modal-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    max-width: 480px;
+    width: 100%;
+  }
+
+  .share-modal-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  /* The actual card that gets exported */
+  #share-card {
+    width: 460px;
+    background: #0d0d0d;
+    border-radius: 20px;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+    border: 1px solid #222;
+  }
+
+  .sc-top {
+    background: #111;
+    padding: 28px 28px 20px;
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .sc-badge {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #f0b429;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 14px;
+  }
+
+  .sc-personality {
+    font-size: 32px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: #f0b429;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .sc-desc {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.5;
+    max-width: 340px;
+  }
+
+  .sc-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 28px;
+    border-bottom: 1px solid #1a1a1a;
+    background: #0d0d0d;
+  }
+
+  .sc-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid #f0b429;
+  }
+
+  .sc-username {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .sc-handle {
+    font-size: 12px;
+    color: #555;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .sc-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .sc-stat {
+    padding: 18px 16px;
+    border-right: 1px solid #1a1a1a;
+    text-align: center;
+  }
+  .sc-stat:last-child { border-right: none; }
+
+  .sc-stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    color: #ffffff;
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .sc-stat-label {
+    font-size: 10px;
+    color: #555;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .sc-langs {
+    padding: 18px 28px;
+    border-bottom: 1px solid #1a1a1a;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sc-lang-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sc-lang-name {
+    width: 84px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #cccccc;
+    flex-shrink: 0;
+  }
+
+  .sc-lang-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: #1e1e1e;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .sc-lang-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+  }
+
+  .sc-lang-pct {
+    font-size: 11px;
+    color: #666;
+    font-family: 'DM Mono', monospace;
+    width: 32px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .sc-footer {
+    padding: 12px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0a0a0a;
+  }
+
+  .sc-footer-brand {
+    font-size: 11px;
+    color: #333;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  .sc-footer-year {
+    font-size: 22px;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(240,180,41,0.25);
+    letter-spacing: -1px;
+  }
+
+  /* ── COUNTER ANIMATION ── */
+  .counting { display: inline-block; }
+
+  /* ── LANG COLORS ── */
+  .lang-JavaScript { background: #f7df1e; }
+  .lang-TypeScript { background: #3178c6; }
+  .lang-Python     { background: #3572a5; }
+  .lang-CSS        { background: #563d7c; }
+  .lang-HTML       { background: #e44b23; }
+  .lang-C          { background: #555555; }
+  .lang-CSharp     { background: #178600; }
+  .lang-Java       { background: #b07219; }
+  .lang-Rust       { background: #dea584; }
+  .lang-Go         { background: #00add8; }
+  .lang-PHP        { background: #4f5d95; }
+  .lang-Ruby       { background: #701516; }
+  .lang-Swift      { background: #f05138; }
+  .lang-Kotlin     { background: #a97bff; }
+  .lang-Shell      { background: #89e051; }
+  .lang-default    { background: #666; }
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="landing-year">2025</div>
+  <div class="landing-content">
+    <div class="landing-badge">✦ Your Year on GitHub</div>
+    <h1 class="landing-title">GitHub<br><span>Wrapped</span></h1>
+    <p class="landing-sub">See your 2025 in commits, repos, languages,<br>and what kind of developer you really are.</p>
+    <div class="input-group">
+      <div class="input-row">
+        <span class="input-prefix">github.com/</span>
+        <input type="text" id="username-input" placeholder="yourusername" autocomplete="off" spellcheck="false"/>
+      </div>
+      <button class="token-toggle" onclick="toggleToken()">+ Add token for higher rate limits (optional)</button>
+      <div class="input-row token-row" id="token-row">
+        <span class="input-prefix">token</span>
+        <input type="text" id="token-input" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" spellcheck="false"/>
+      </div>
+      <div class="error-msg" id="error-msg"></div>
+      <button class="btn-wrap" id="wrap-btn" onclick="generateWrapped()">Generate my Wrapped →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div style="font-size:32px">⏳</div>
+  <div class="loading-text" id="loading-text">Fetching your data...</div>
+  <div class="loading-bar"><div class="loading-fill"></div></div>
+</div>
+
+<!-- WRAPPED RESULT -->
+<div id="wrapped">
+  <div class="wrapped-header">
+    <div class="user-info">
+      <img class="avatar" id="result-avatar" src="" alt=""/>
+      <div>
+        <div class="user-name" id="result-name"></div>
+        <div class="user-sub" id="result-sub"></div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-secondary" onclick="reset()">← Try another</button>
+      <button class="btn-download" onclick="openShareCard()">⬇ Save as image</button>
+    </div>
+  </div>
+
+  <div id="wrapped-content">
+    <!-- personality -->
+    <div class="personality-card" id="personality-card">
+      <div class="personality-label">✦ Your 2025 Developer Personality</div>
+      <div class="personality-type" id="personality-type"></div>
+      <div class="personality-desc" id="personality-desc"></div>
+      <div class="personality-emoji" id="personality-emoji"></div>
+    </div>
+
+    <!-- stats grid -->
+    <div class="stats-grid">
+      <div class="stat-card" style="--accent: var(--green);">
+        <div class="stat-label"><span class="stat-label-dot"></span>Public Repos</div>
+        <div class="stat-value" id="stat-repos">0</div>
+        <div class="stat-sub" id="stat-repos-sub"></div>
+      </div>
+      <div class="stat-card" style="--accent: var(--gold);">
+        <div class="stat-label"><span class="stat-label-dot"></span>Total Stars</div>
+        <div class="stat-value" id="stat-stars">0</div>
+        <div class="stat-sub" id="stat-stars-sub"></div>
+      </div>
+      <div class="stat-card" style="--accent: var(--blue);">
+        <div class="stat-label"><span class="stat-label-dot"></span>Followers</div>
+        <div class="stat-value" id="stat-followers">0</div>
+        <div class="stat-sub" id="stat-followers-sub"></div>
+      </div>
+      <div class="stat-card" style="--accent: var(--pink);">
+        <div class="stat-label"><span class="stat-label-dot"></span>Languages Used</div>
+        <div class="stat-value" id="stat-langs">0</div>
+        <div class="stat-sub" id="stat-langs-sub"></div>
+      </div>
+      <div class="stat-card" style="--accent: var(--orange); grid-column: 1 / -1;">
+        <div class="stat-label"><span class="stat-label-dot"></span>Recent Commits</div>
+        <div class="stat-value" id="stat-commits">0</div>
+        <div class="stat-sub" id="stat-commits-sub"></div>
+      </div>
+    </div>
+
+    <!-- languages -->
+    <div class="languages-card">
+      <div class="card-title">⬡ Language breakdown</div>
+      <div class="lang-bar-wrap" id="lang-bars"></div>
+    </div>
+
+    <!-- activity + top day -->
+    <div class="two-col">
+      <div class="activity-card">
+        <div class="card-title">◈ Activity by day</div>
+        <div class="day-bars" id="day-bars"></div>
+      </div>
+      <div class="activity-card">
+        <div class="card-title">◈ Peak coding time</div>
+        <div style="margin-top: 20px;">
+          <div style="font-size: 72px; font-weight: 400; letter-spacing: -2px; font-family: 'Instrument Serif', serif; font-style: italic; color: #ffffff; line-height: 1;" id="peak-time-value"></div>
+          <div style="font-size: 14px; color: #cccccc; font-family: 'DM Mono', monospace; margin-top: 12px; letter-spacing: 1px;" id="peak-time-label"></div>
+          <div style="margin-top: 20px; font-size: 13px; color: #bbbbbb; line-height: 1.6;" id="peak-time-desc"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- top repos -->
+    <div class="repos-card">
+      <div class="card-title">★ Top repositories</div>
+      <div class="repo-list" id="repo-list"></div>
+    </div>
+
+    <!-- projects -->
+    <div class="projects-card">
+      <div class="card-title">◈ Projects</div>
+      <div class="project-list" id="project-list"></div>
+    </div>
+
+    <!-- footer -->
+    <div class="footer-card">
+      <div class="footer-year">2025</div>
+      <div class="footer-tagline">github wrapped · built with ♥ by <a href="https://github.com/Penguh38" style="color: var(--gold); text-decoration: none; letter-spacing: 1px;">Pengu</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const LANG_COLORS = {
+  JavaScript:'#f7df1e', TypeScript:'#3178c6', Python:'#3572a5',
+  CSS:'#563d7c', HTML:'#e44b23', 'C#':'#178600', 'C++':'#f34b7d',
+  C:'#555555', Java:'#b07219', Rust:'#dea584', Go:'#00add8',
+  PHP:'#4f5d95', Ruby:'#701516', Swift:'#f05138', Kotlin:'#a97bff',
+  Shell:'#89e051', Vue:'#41b883', Svelte:'#ff3e00', Dart:'#00b4ab',
+  Lua:'#000080', 'Jupyter Notebook':'#da5b0b', default:'#666'
+};
+
+function toggleToken() {
+  const row = document.getElementById('token-row');
+  row.classList.toggle('visible');
+}
+
+function showError(msg) {
+  const el = document.getElementById('error-msg');
+  el.textContent = msg;
+  el.classList.add('visible');
+}
+
+function hideError() {
+  document.getElementById('error-msg').classList.remove('visible');
+}
+
+function setLoading(text) {
+  document.getElementById('loading-text').textContent = text;
+}
+
+async function apiFetch(url, token) {
+  const headers = token ? { Authorization: `token ${token}` } : {};
+  const res = await fetch(url, { headers });
+  if (!res.ok) throw new Error(`API error ${res.status}: ${res.statusText}`);
+  return res.json();
+}
+
+async function getAllRepos(username, token) {
+  let page = 1, all = [];
+  while (true) {
+    const batch = await apiFetch(
+      `https://api.github.com/users/${username}/repos?per_page=100&page=${page}&sort=updated`,
+      token
+    );
+    all = all.concat(batch);
+    if (batch.length < 100) break;
+    page++;
+    if (page > 5) break; // max 500 repos
+  }
+  return all;
+}
+
+async function getEvents(username, token) {
+  try {
+    return await apiFetch(
+      `https://api.github.com/users/${username}/events/public?per_page=100`,
+      token
+    );
+  } catch { return []; }
+}
+
+function animateCount(el, target, duration = 1200) {
+  const start = performance.now();
+  const update = (now) => {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString();
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toLocaleString();
+  };
+  requestAnimationFrame(update);
+}
+
+function getPersonality(data) {
+  const { totalStars, repos, languages, dayActivity, totalCommits } = data;
+  const topLang = languages[0]?.name || '';
+
+  const types = [];
+
+  if (totalStars > 100) types.push({ type: 'Open Source Hero', desc: "Your repos have earned serious stars. The community notices your work and keeps coming back.", emoji: '🌟' });
+  if (repos.length > 30) types.push({ type: 'Repo Collector', desc: "You build constantly. Every idea gets its own repo, every experiment gets a chance to live.", emoji: '📦' });
+  if (topLang === 'TypeScript') types.push({ type: 'Type Safety Purist', desc: "You don't trust anything that isn't typed. Your colleagues thank you during code review.", emoji: '🔒' });
+  if (topLang === 'Python') types.push({ type: 'Snake Charmer', desc: "Python is your native language. You've probably automated at least three things this week.", emoji: '🐍' });
+  if (topLang === 'Rust') types.push({ type: 'Memory Safety Fanatic', desc: "You fought the borrow checker and won. Multiple times. You're stronger for it.", emoji: '⚙️' });
+  if (topLang === 'JavaScript') types.push({ type: 'Full-Stack Craftsman', desc: "JavaScript everywhere — frontend, backend, maybe even IoT. You speak the web natively.", emoji: '🌐' });
+  if (topLang === 'C#') types.push({ type: '.NET Architect', desc: "You think in interfaces and dependency injection. Your code could run in an enterprise tomorrow.", emoji: '🏗️' });
+  if (languages.length >= 6) types.push({ type: 'Polyglot Developer', desc: "You switch languages like tabs. No ecosystem is off limits, no stack is foreign.", emoji: '🗺️' });
+
+  const dayKeys = Object.keys(dayActivity);
+  const maxDay = dayKeys.reduce((a, b) => (dayActivity[a] || 0) > (dayActivity[b] || 0) ? a : b, dayKeys[0]);
+  if (maxDay === 'Sat' || maxDay === 'Sun') types.push({ type: 'Weekend Warrior', desc: "Monday to Friday is for other people. Your real work happens when the world is offline.", emoji: '⚔️' });
+
+  if (types.length === 0) types.push({ type: 'Quiet Builder', desc: "You ship things without needing the applause. The repos speak for themselves.", emoji: '🔨' });
+
+  return types[Math.floor(Math.random() * Math.min(types.length, 3))];
+}
+
+async function generateWrapped() {
+  const username = document.getElementById('username-input').value.trim();
+  const token = document.getElementById('token-input').value.trim();
+
+  console.log('generateWrapped called, username:', username);
+
+  if (!username) { showError('Enter a GitHub username first.'); return; }
+  hideError();
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('loading').style.display = 'flex';
+  document.getElementById('wrapped').style.display = 'none';
+
+  try {
+    setLoading('Fetching user profile...');
+    const user = await apiFetch(`https://api.github.com/users/${username}`, token);
+
+    setLoading('Loading repositories...');
+    const repos = await getAllRepos(username, token);
+
+    setLoading('Analyzing activity...');
+    const events = await getEvents(username, token);
+
+    // Process data
+    const totalStars = repos.reduce((s, r) => s + r.stargazers_count, 0);
+
+    // Language breakdown
+    const langMap = {};
+    repos.forEach(r => {
+      if (r.language) langMap[r.language] = (langMap[r.language] || 0) + 1;
+    });
+    const totalLangRepos = Object.values(langMap).reduce((a, b) => a + b, 0);
+    const languages = Object.entries(langMap)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([name, count]) => ({ name, pct: Math.round((count / totalLangRepos) * 100) }));
+
+    // Day activity from events
+    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    const dayActivity = { Mon:0, Tue:0, Wed:0, Thu:0, Fri:0, Sat:0, Sun:0 };
+    events.forEach(e => {
+      const d = new Date(e.created_at);
+      const key = days[(d.getDay() + 6) % 7];
+      dayActivity[key]++;
+    });
+
+    // Commit activity
+    const pushEvents = events.filter(e => e.type === 'PushEvent');
+    const totalCommits = pushEvents.reduce((s, e) => s + (e.payload?.commits?.length || 0), 0);
+
+    // Peak time (fake it from event timestamps in local timezone)
+    const hours = {};
+    events.forEach(e => {
+      const h = new Date(e.created_at).getHours();
+      hours[h] = (hours[h] || 0) + 1;
+    });
+    const peakHour = Object.keys(hours).reduce((a, b) => (hours[a] || 0) > (hours[b] || 0) ? a : b, '12');
+    const ph = parseInt(peakHour);
+    const peakLabel = ph < 12 ? 'Morning Coder' : ph < 17 ? 'Afternoon Dev' : ph < 21 ? 'Evening Builder' : 'Night Owl';
+    const peakDesc = ph < 12
+      ? 'You code best when the coffee is fresh and the world is quiet.'
+      : ph < 17
+      ? 'Peak productivity hits during the workday. Disciplined and consistent.'
+      : ph < 21
+      ? 'Evening is your golden hour. Code flows after the day winds down.'
+      : 'You do your best work while everyone else sleeps. The bug fixes can wait until morning — but you won\'t let them.';
+
+    const formatHour = h => {
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const hour = h % 12 || 12;
+      return `${hour}${ampm}`;
+    };
+
+    // Top repos by stars
+    const topRepos = [...repos].sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 5);
+
+    // Personality
+    const personality = getPersonality({ totalStars, repos, languages, dayActivity, totalCommits });
+
+    // ── Render ──
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('wrapped').style.display = 'block';
+
+    document.getElementById('result-avatar').src = user.avatar_url;
+    document.getElementById('result-name').textContent = user.name || username;
+    document.getElementById('result-sub').textContent = `@${username}  ·  ${user.location || 'Earth'}  ·  2025 Wrapped`;
+
+    // Personality
+    document.getElementById('personality-type').textContent = personality.type;
+    document.getElementById('personality-desc').textContent = personality.desc;
+    document.getElementById('personality-emoji').textContent = personality.emoji;
+
+    // Stats
+    const reposCard = document.getElementById('stat-repos').closest('.stat-card');
+    const starsCard = document.getElementById('stat-stars').closest('.stat-card');
+    const followCard = document.getElementById('stat-followers').closest('.stat-card');
+    const langsCard  = document.getElementById('stat-langs').closest('.stat-card');
+    if (reposCard) reposCard.setAttribute('data-value', repos.length);
+    if (starsCard) starsCard.setAttribute('data-value', totalStars);
+    if (followCard) followCard.setAttribute('data-value', user.followers);
+    if (langsCard)  langsCard.setAttribute('data-value', languages.length);
+
+    setTimeout(() => animateCount(document.getElementById('stat-repos'), repos.length), 100);
+    setTimeout(() => animateCount(document.getElementById('stat-stars'), totalStars), 200);
+    setTimeout(() => animateCount(document.getElementById('stat-followers'), user.followers), 300);
+    setTimeout(() => animateCount(document.getElementById('stat-langs'), languages.length), 400);
+    setTimeout(() => animateCount(document.getElementById('stat-commits'), totalCommits), 500);
+
+    document.getElementById('stat-repos-sub').textContent = `${repos.filter(r=>!r.fork).length} original`;
+    document.getElementById('stat-stars-sub').textContent = 'across all repos';
+    document.getElementById('stat-followers-sub').textContent = `following ${user.following}`;
+    document.getElementById('stat-langs-sub').textContent = 'different languages';
+    document.getElementById('stat-commits-sub').textContent = 'from recent public events';
+
+    // set data-value for ghost bg on commits card
+    const commitsCard = document.getElementById('stat-commits').closest('.stat-card');
+    if (commitsCard) commitsCard.setAttribute('data-value', totalCommits);
+
+    // Languages
+    const langBars = document.getElementById('lang-bars');
+    langBars.innerHTML = '';
+    languages.forEach((lang, i) => {
+      const color = LANG_COLORS[lang.name] || LANG_COLORS.default;
+      const row = document.createElement('div');
+      row.className = 'lang-row';
+      row.innerHTML = `
+        <div class="lang-name">${lang.name}</div>
+        <div class="lang-bar-bg">
+          <div class="lang-bar-fill" style="background: ${color}" data-pct="${lang.pct}"></div>
+        </div>
+        <div class="lang-pct">${lang.pct}%</div>
+      `;
+      langBars.appendChild(row);
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.lang-bar-fill').forEach(el => {
+        el.style.width = el.dataset.pct + '%';
+      });
+    }, 200);
+
+    // Day bars
+    const dayBarsEl = document.getElementById('day-bars');
+    dayBarsEl.innerHTML = '';
+    const maxActivity = Math.max(...Object.values(dayActivity), 1);
+    const peakDay = days.reduce((a, b) => (dayActivity[a] || 0) > (dayActivity[b] || 0) ? a : b);
+    days.forEach(day => {
+      const count = dayActivity[day] || 0;
+      const heightPct = (count / maxActivity) * 100;
+      const col = document.createElement('div');
+      col.className = 'day-col';
+      col.innerHTML = `
+        <div class="day-bar ${day === peakDay ? 'active' : ''}" style="height: ${Math.max(heightPct * 0.7, 4)}px;"></div>
+        <div class="day-label">${day}</div>
+      `;
+      dayBarsEl.appendChild(col);
+    });
+
+    // Peak time
+    document.getElementById('peak-time-value').textContent = formatHour(ph);
+    document.getElementById('peak-time-label').textContent = peakLabel;
+    document.getElementById('peak-time-desc').textContent = peakDesc;
+
+    // Top repos
+    const repoList = document.getElementById('repo-list');
+    repoList.innerHTML = '';
+    topRepos.forEach((repo, i) => {
+      const item = document.createElement('div');
+      item.className = 'repo-item';
+      item.innerHTML = `
+        <div class="repo-rank">#${i + 1}</div>
+        <div class="repo-name">${repo.name}</div>
+        <div class="repo-stars">★ ${repo.stargazers_count}</div>
+        <div class="repo-lang">${repo.language || '—'}</div>
+      `;
+      repoList.appendChild(item);
+    });
+
+    // Projects — repos with a description, sorted by stars, top 6
+    const projectList = document.getElementById('project-list');
+    projectList.innerHTML = '';
+    const projects = [...repos]
+      .filter(r => r.description && !r.fork)
+      .sort((a, b) => b.stargazers_count - a.stargazers_count)
+      .slice(0, 6);
+
+    if (projects.length === 0) {
+      projectList.innerHTML = '<div style="color:#666;font-family:monospace;font-size:13px;">No repos with descriptions found.</div>';
+    } else {
+      projects.forEach(repo => {
+        const color = LANG_COLORS[repo.language] || LANG_COLORS.default;
+        const item = document.createElement('a');
+        item.className = 'project-item';
+        item.href = repo.html_url;
+        item.target = '_blank';
+        item.rel = 'noopener noreferrer';
+        item.innerHTML = `
+          <div class="project-item-header">
+            <div class="project-item-name">${repo.name}</div>
+            ${repo.stargazers_count > 0 ? `<div class="project-item-stars">★ ${repo.stargazers_count}</div>` : ''}
+          </div>
+          <div class="project-item-desc">${repo.description}</div>
+          <div class="project-item-footer">
+            ${repo.language ? `<div class="project-lang-dot" style="background:${color}"></div><div class="project-lang-name">${repo.language}</div>` : ''}
+            ${repo.forks_count > 0 ? `<div class="project-forks">⑂ ${repo.forks_count}</div>` : ''}
+          </div>
+        `;
+        projectList.appendChild(item);
+      });
+    }
+
+  } catch (err) {
+    console.error('GitHub Wrapped error:', err);
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('landing').style.display = 'flex';
+    const msg = err.message || String(err);
+    showError(msg.includes('404')
+      ? 'User not found. Check the username.'
+      : msg.includes('403') || msg.includes('rate')
+      ? 'Rate limit hit. Add a GitHub token for more requests.'
+      : msg.includes('fetch') || msg.includes('network') || msg.includes('Failed')
+      ? 'Network error — open this file directly in your browser (not through Claude preview).'
+      : `Error: ${msg}`
+    );
+  }
+}
+
+function openShareCard() {
+  // populate share card from current data
+  const name  = document.getElementById('result-name').textContent;
+  const sub   = document.getElementById('result-sub').textContent;
+  const avatar = document.getElementById('result-avatar').src;
+  const personality = document.getElementById('personality-type').textContent;
+  const desc  = document.getElementById('personality-desc').textContent;
+
+  document.getElementById('sc-personality').textContent = personality;
+  document.getElementById('sc-desc').textContent = desc;
+  document.getElementById('sc-avatar').src = avatar;
+  document.getElementById('sc-username').textContent = name;
+  document.getElementById('sc-handle').textContent = sub.split('·')[0].trim();
+  document.getElementById('sc-repos').textContent = document.getElementById('stat-repos').textContent;
+  document.getElementById('sc-stars').textContent = document.getElementById('stat-stars').textContent;
+  document.getElementById('sc-langs-card').textContent = document.getElementById('stat-langs').textContent;
+
+  // copy lang bars
+  const langBarsEl = document.getElementById('sc-langs-bars');
+  langBarsEl.innerHTML = '';
+  document.querySelectorAll('#lang-bars .lang-row').forEach(row => {
+    const name = row.querySelector('.lang-name').textContent;
+    const pct  = row.querySelector('.lang-pct').textContent;
+    const fill = row.querySelector('.lang-bar-fill');
+    const color = fill ? fill.style.background : '#666';
+    const pctNum = parseInt(pct);
+    const r = document.createElement('div');
+    r.className = 'sc-lang-row';
+    r.innerHTML = `
+      <div class="sc-lang-name">${name}</div>
+      <div class="sc-lang-bar-bg"><div class="sc-lang-bar-fill" style="width:${pctNum}%;background:${color}"></div></div>
+      <div class="sc-lang-pct">${pct}</div>
+    `;
+    langBarsEl.appendChild(r);
+  });
+
+  document.getElementById('share-modal').classList.add('open');
+}
+
+function closeShareCard() {
+  document.getElementById('share-modal').classList.remove('open');
+}
+
+async function downloadCard() {
+  const el = document.getElementById('share-card');
+  try {
+    const canvas = await html2canvas(el, {
+      backgroundColor: '#0d0d0d',
+      scale: 3,
+      useCORS: true,
+      logging: false,
+      allowTaint: false
+    });
+    const a = document.createElement('a');
+    a.download = 'github-wrapped-2025.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch(e) {
+    alert('Screenshot failed — try right-click → Save image instead.');
+  }
+}
+
+// close modal on backdrop click
+document.getElementById('share-modal')?.addEventListener('click', function(e) {
+  if (e.target === this) closeShareCard();
+});
+
+function reset() {
+  document.getElementById('wrapped').style.display = 'none';
+  document.getElementById('landing').style.display = 'flex';
+  document.getElementById('username-input').value = '';
+  hideError();
+}
+
+async function download() {
+  const el = document.getElementById('wrapped-content');
+  try {
+    const canvas = await html2canvas(el, {
+      backgroundColor: '#080808',
+      scale: 2,
+      useCORS: true,
+      logging: false
+    });
+    const a = document.createElement('a');
+    a.download = 'github-wrapped-2025.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  } catch (e) {
+    alert('Could not save image. Try a screenshot instead.');
+  }
+}
+
+document.getElementById('username-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') generateWrapped();
+});
+</script>
+
+<!-- SHARE CARD MODAL -->
+<div id="share-modal">
+  <div class="share-modal-inner">
+    <div id="share-card">
+      <div class="sc-top">
+        <div class="sc-badge">✦ 2025 developer personality</div>
+        <div class="sc-personality" id="sc-personality"></div>
+        <div class="sc-desc" id="sc-desc"></div>
+      </div>
+      <div class="sc-user">
+        <img class="sc-avatar" id="sc-avatar" src="" alt=""/>
+        <div>
+          <div class="sc-username" id="sc-username"></div>
+          <div class="sc-handle" id="sc-handle"></div>
+        </div>
+      </div>
+      <div class="sc-stats">
+        <div class="sc-stat">
+          <div class="sc-stat-val" id="sc-repos">0</div>
+          <div class="sc-stat-label">Repos</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val" id="sc-stars">0</div>
+          <div class="sc-stat-label">Stars</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-val" id="sc-langs-card">0</div>
+          <div class="sc-stat-label">Languages</div>
+        </div>
+      </div>
+      <div class="sc-langs" id="sc-langs-bars"></div>
+      <div class="sc-footer">
+        <div class="sc-footer-brand">github wrapped · by Pengu</div>
+        <div class="sc-footer-year">2025</div>
+      </div>
+    </div>
+    <div class="share-modal-actions">
+      <button class="btn-secondary" onclick="closeShareCard()">✕ Close</button>
+      <button class="btn-download" onclick="downloadCard()">⬇ Save PNG</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
