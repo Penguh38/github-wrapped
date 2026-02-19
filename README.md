@@ -2,8 +2,6 @@
 
 See your year on GitHub — personality type, top languages, commit activity, peak coding hours, and your best projects. All in one shareable card.
 
-![GitHub Wrapped Preview](preview.png)
-
 ## How it works
 
 Open `index.html` in your browser, type your GitHub username, and hit generate. No server, no backend, no install — everything runs client-side using the GitHub public API.
